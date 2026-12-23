@@ -1,0 +1,59 @@
+{
+    "$schema": "https://getcomposer.org/schema.json",
+    "name": "knppy/ubl",
+    "description": "Framework-agnostic data objects, code lists and totals calculation for Peppol BIS Billing 3.0 (UBL) e-invoices.",
+    "keywords": [
+        "knppy",
+        "ubl",
+        "peppol",
+        "e-invoicing",
+        "en16931"
+    ],
+    "homepage": "https://github.com/knppy/ubl",
+    "license": "MIT",
+    "authors": [
+        {
+            "name": "Michael Beers",
+            "email": "michael@michaelbeers.nl",
+            "role": "Developer"
+        }
+    ],
+    "require": {
+        "php": "^8.4",
+        "brick/math": "^1.0"
+    },
+    "require-dev": {
+        "ext-simplexml": "*",
+        "ext-zip": "*",
+        "laravel/pint": "^1.29",
+        "pestphp/pest": "^5.3",
+        "phpstan/phpstan": "^2.1"
+    },
+    "autoload": {
+        "psr-4": {
+            "Knppy\\Ubl\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Knppy\\Ubl\\Tests\\": "tests/"
+        }
+    },
+    "scripts": {
+        "analyse": "vendor/bin/phpstan analyse",
+        "format": "vendor/bin/pint",
+        "generate": "@php tools/generate.php",
+        "lint:check": "vendor/bin/pint --test",
+        "test": "vendor/bin/pest --no-coverage",
+        "test:unit": "vendor/bin/pest --no-coverage",
+        "test-coverage": "vendor/bin/pest --coverage"
+    },
+    "config": {
+        "sort-packages": true,
+        "allow-plugins": {
+            "pestphp/pest-plugin": true
+        }
+    },
+    "minimum-stability": "stable",
+    "prefer-stable": true
+}
